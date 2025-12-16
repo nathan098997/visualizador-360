@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador 360°</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="mode-toggle">
+                <span class="toggle-label">Usuário</span>
+                <label class="switch">
+                    <input type="checkbox" id="modeToggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Admin</span>
+            </div>
+            
+            <div id="userLogin">
+                <h2>Acesso ao Projeto 360°</h2>
+                <form id="loginForm">
+                    <input type="text" id="projectName" placeholder="Nome do Projeto" required>
+                    <input type="password" id="password" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+            
+            <div id="adminLogin" style="display: none;">
+                <h2>Painel Admin</h2>
+                <form id="adminForm">
+                    <input type="password" id="adminPassword" placeholder="Senha Admin" required>
+                    <button type="submit">Entrar como Admin</button>
+                </form>
+            </div>
+            
+            <div id="errorMessage" class="error"></div>
+        </div>
+    </div>
+
+    <div class="viewer-container" id="viewerContainer" style="display: none;">
+        <div class="header">
+            <h3 id="projectTitle"></h3>
+            <button id="logoutBtn">Sair</button>
+        </div>
+        <div id="panorama"></div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <div class="header">
+            <h3>Painel Administrativo</h3>
+            <button id="adminLogoutBtn">Sair</button>
+        </div>
+        
+        <div class="admin-content">
+            <div class="admin-section">
+                <h4>Criar Novo Projeto</h4>
+                <form id="createProjectForm">
+                    <input type="text" id="newProjectName" placeholder="Nome do Projeto" required>
+                    <input type="password" id="newProjectPassword" placeholder="Senha do Projeto" required>
+                    <input type="text" id="newProjectTitle" placeholder="Título do Projeto" required>
+                    <input type="file" id="imageUpload" accept="image/*" required>
+                    <div id="imagePreview" style="display: none;">
+                        <h5>Prévia da Imagem 360°:</h5>
+                        <div class="preview-controls">
+                            <button type="button" id="addHotspotBtn">Adicionar Ponto</button>
+                            <button type="button" id="removeHotspotBtn">Remover Pontos</button>
+                            <button type="button" id="testHotspotsBtn">Testar Pontos</button>
+                        </div>
+                        <div id="previewPanorama"></div>
+                        <div id="hotspotsList"></div>
+                    </div>
+                    <button type="submit">Criar Projeto</button>
+                </form>
+            </div>
+            
+            <div class="admin-section">
+                <h4>Projetos Existentes</h4>
+                <div id="projectsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <script src="script.js"></script>
+</body>
+</html>
